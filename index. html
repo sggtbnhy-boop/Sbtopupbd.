@@ -480,6 +480,87 @@ function submitOrder(){
 }
 
 </script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+<script>
+const SUPABASE_URL = "https://khspwaoavafwoqvtyaux.supabase.co";
+
+// এখানে তোমার Supabase Publishable/Anon key বসাবে
+const SUPABASE_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
+
+const supabaseClient = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+async function submitOrder(){
+
+  const game =
+    document.getElementById("game").value;
+
+  const packageName =
+    document.getElementById("package").value;
+
+  const playerId =
+    document.getElementById("playerId").value;
+
+  const phone =
+    document.getElementById("phone").value;
+
+  const payment =
+    document.getElementById("payment").value;
+
+  const trx =
+    document.getElementById("trx").value;
+
+  if(
+    !game ||
+    !packageName ||
+    !playerId ||
+    !phone ||
+    !payment ||
+    !trx
+  ){
+    alert("⚠️ সব তথ্য পূরণ করুন।");
+    return;
+  }
+
+  const { data, error } =
+    await supabaseClient
+      .from("orders")
+      .insert([
+        {
+          game: game,
+          package: packageName,
+          player_id: playerId,
+          phone: phone,
+          payment_method: payment,
+          transaction_id: trx
+        }
+      ]);
+
+  if(error){
+
+    console.error(error);
+
+    alert(
+      "❌ Order Submit হয়নি!\n\n" +
+      error.message
+    );
+
+    return;
+  }
+
+  alert(
+    "✅ Order Successfully Submitted!"
+  );
+
+  document.getElementById("package").value = "";
+  document.getElementById("playerId").value = "";
+  document.getElementById("phone").value = "";
+  document.getElementById("payment").value = "";
+  document.getElementById("trx").value = "";
+}
+</script>
 </body>
 </html>
