@@ -1,1 +1,274 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SB TOPUP</title>
 
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial,sans-serif;
+    }
+
+    body{
+      background:#f4f6fb;
+      color:#222;
+    }
+
+    header{
+      background:linear-gradient(135deg,#6c2cff,#9b4dff);
+      color:white;
+      padding:18px 20px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      position:sticky;
+      top:0;
+      z-index:10;
+      box-shadow:0 3px 15px #0002;
+    }
+
+    .logo{
+      font-size:25px;
+      font-weight:bold;
+    }
+
+    .menu{
+      font-size:28px;
+      cursor:pointer;
+    }
+
+    .hero{
+      margin:18px;
+      padding:25px 20px;
+      border-radius:20px;
+      background:linear-gradient(135deg,#3513a8,#8b35ff);
+      color:white;
+      box-shadow:0 8px 25px #5d25c455;
+    }
+
+    .hero h1{
+      font-size:28px;
+      margin-bottom:8px;
+    }
+
+    .hero p{
+      font-size:15px;
+      opacity:.9;
+      margin-bottom:18px;
+    }
+
+    .hero button{
+      border:0;
+      background:white;
+      color:#6322dc;
+      padding:12px 22px;
+      border-radius:30px;
+      font-weight:bold;
+      font-size:15px;
+    }
+
+    .section{
+      padding:10px 18px;
+    }
+
+    .section h2{
+      margin:10px 0 15px;
+      font-size:21px;
+    }
+
+    .products{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:14px;
+    }
+
+    .card{
+      background:white;
+      padding:18px 12px;
+      border-radius:17px;
+      text-align:center;
+      box-shadow:0 4px 15px #00000012;
+      border:1px solid #eee;
+    }
+
+    .icon{
+      width:55px;
+      height:55px;
+      margin:auto;
+      border-radius:15px;
+      background:#eee7ff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:28px;
+      margin-bottom:10px;
+    }
+
+    .card h3{
+      font-size:17px;
+      margin-bottom:6px;
+    }
+
+    .card p{
+      color:#777;
+      font-size:13px;
+      margin-bottom:12px;
+    }
+
+    .buy{
+      border:0;
+      width:100%;
+      padding:10px;
+      border-radius:10px;
+      background:#6c2cff;
+      color:white;
+      font-weight:bold;
+    }
+
+    .features{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:12px;
+      margin-bottom:20px;
+    }
+
+    .feature{
+      background:white;
+      padding:16px 10px;
+      border-radius:15px;
+      text-align:center;
+      box-shadow:0 3px 12px #00000010;
+    }
+
+    .feature b{
+      display:block;
+      margin-top:7px;
+    }
+
+    footer{
+      margin-top:25px;
+      background:#17121f;
+      color:white;
+      text-align:center;
+      padding:25px 15px;
+    }
+
+    footer p{
+      color:#bbb;
+      font-size:13px;
+      margin-top:8px;
+    }
+
+    @media(min-width:700px){
+      .products{
+        grid-template-columns:repeat(4,1fr);
+      }
+
+      .features{
+        grid-template-columns:repeat(4,1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">🔥 SB TOPUP</div>
+    <div class="menu">☰</div>
+  </header>
+
+  <section class="hero">
+    <h1>Welcome to SB TOPUP</h1>
+    <p>দ্রুত ও সহজে আপনার প্রিয় গেমের Top Up করুন।</p>
+    <button onclick="scrollToProducts()">TOP UP NOW</button>
+  </section>
+
+  <section class="section" id="products">
+    <h2>🎮 Game Top Up</h2>
+
+    <div class="products">
+
+      <div class="card">
+        <div class="icon">🔥</div>
+        <h3>Free Fire</h3>
+        <p>Diamond Top Up</p>
+        <button class="buy" onclick="order('Free Fire')">TOP UP</button>
+      </div>
+
+      <div class="card">
+        <div class="icon">⚡</div>
+        <h3>Free Fire MAX</h3>
+        <p>Diamond Top Up</p>
+        <button class="buy" onclick="order('Free Fire MAX')">TOP UP</button>
+      </div>
+
+      <div class="card">
+        <div class="icon">🎮</div>
+        <h3>Game UC</h3>
+        <p>UC Top Up</p>
+        <button class="buy" onclick="order('Game UC')">TOP UP</button>
+      </div>
+
+      <div class="card">
+        <div class="icon">💎</div>
+        <h3>Other Games</h3>
+        <p>Game Top Up</p>
+        <button class="buy" onclick="order('Other Games')">TOP UP</button>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>⭐ কেন SB TOPUP?</h2>
+
+    <div class="features">
+
+      <div class="feature">
+        ⚡
+        <b>দ্রুত Delivery</b>
+      </div>
+
+      <div class="feature">
+        🔒
+        <b>নিরাপদ Payment</b>
+      </div>
+
+      <div class="feature">
+        💰
+        <b>সহজে Top Up</b>
+      </div>
+
+      <div class="feature">
+        📞
+        <b>Support</b>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <h3>🔥 SB TOPUP</h3>
+    <p>Fast • Easy • Trusted Top Up Service</p>
+    <p>© 2026 SB TOPUP. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    function scrollToProducts(){
+      document.getElementById("products").scrollIntoView({
+        behavior:"smooth"
+      });
+    }
+
+    function order(game){
+      alert(game + " Top Up — Part 2 এ Order System যোগ হবে!");
+    }
+  </script>
+
+</body>
+</html>
